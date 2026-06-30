@@ -29,7 +29,24 @@
 </head>
 <body>
 <div id="root"></div>
-<script type="text/babel" data-presets="env,react">
+<script>
+// Manual Babel transform with classic JSX runtime
+window.addEventListener('DOMContentLoaded', () => {
+  const src = document.getElementById('jsx-app').textContent;
+  try {
+    const out = Babel.transform(src, {
+      presets: [['react', { runtime: 'classic' }]]
+    }).code;
+    const s = document.createElement('script');
+    s.textContent = out;
+    document.body.appendChild(s);
+  } catch (e) {
+    document.getElementById('root').innerHTML = '<pre style="color:red;padding:20px">Babel Error: ' + e.message + '</pre>';
+    console.error(e);
+  }
+});
+</script>
+<script type="text/jsx" id="jsx-app">
 
 const { useState, useEffect, useMemo, useRef, useCallback } = React;
 
